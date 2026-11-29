@@ -1,0 +1,186 @@
+name: Comparator audit
+
+permissions:
+  contents: read
+
+# Checks every challenge/solution pair under `StationaryHarmonicAudit/` with
+# leanprover/comparator: the solution must prove exactly the challenge's
+# statements, with the same definitions, using only the three standard axioms,
+# and the proofs are replayed by the Lean kernel, NanoDa and con-ron.
+#
+# The project builds from the Mathlib cache in a few minutes, so the job
+# builds the library itself; no prebuilt artifacts are involved.  It runs on
+# the project's own Linux runner (label sh-lean; landrun needs Linux), on
+# pushes to `main` that change code or build configuration, and on manual
+# dispatch.  There is no `pull_request` trigger, so pull requests from forks
+# never run code on that machine.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'paper/**'
+      - 'formalization.yaml'
+      - 'LICENSE'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # leanprover/comparator, the last standalone revision before it moved into
+  # Lake.  It is built with its own toolchain, given below; that toolchain
+  # also bundles the external kernels NanoDa and con-ron used here.
+  COMPARATOR_REV: "32bd61da1d68fbaa310234964e9b820b03a0f82f"
+  COMPARATOR_TOOLCHAIN: "leanprover/lean4:v4.35.0-rc2"
+  # leanprover/lean4export reads this project's compiled files, so it MUST be
+  # built for the Lean version in ./lean-toolchain (checked below).
+  LEAN4EXPORT_REV: "v4.32.0"
+  # Zouuup/landrun (v0.1.18), the Landlock sandbox of every build and kernel.
+  LANDRUN_REV: "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4"
+
+jobs:
+  comparator:
+    name: Comparator over the pair — Lean, NanoDa, con-ron
+    runs-on: [self-hosted, Linux, sh-lean]
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Reclaim runner disk space
+        if: runner.environment == 'github-hosted'
+        shell: bash
+        run: |
+          # The Mathlib cache and two Lean toolchains need more than the free
+          # space of a fresh runner.  Retain the hosted tool cache needed by
+          # setup-go.
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+                      /usr/local/.ghcup /usr/local/share/powershell \
+                      /usr/share/swift /usr/local/share/boost || true
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
+      - name: Prepare runner
+        shell: bash
+        run: |
+          # Exporting from Mathlib maps many files.
+          if [ "$(cat /proc/sys/vm/max_map_count)" -lt 262144 ]; then
+            sudo sysctl -w vm.max_map_count=262144
+          fi
+          # landrun needs Landlock; report what the kernel offers.
+          uname -r
+          cat /sys/kernel/security/lsm || true
+
+      # Installs the toolchain named in `lean-toolchain`, materialises every
+      # package in `lake-manifest.json` and downloads the Mathlib oleans.
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          use-mathlib-cache: true
+
+      - name: Install the comparator's toolchain
+        shell: bash
+        run: |
+          elan toolchain install "$COMPARATOR_TOOLCHAIN"
+          prefix="$HOME/.elan/toolchains/$(echo "$COMPARATOR_TOOLCHAIN" | sed 's|/|--|; s|:|---|')"
+          for kernel in nanoda_bin con-ron; do
+            test -x "$prefix/bin/$kernel" || { echo "The toolchain does not bundle $kernel"; exit 1; }
+          done
+          echo "KERNEL_PREFIX=$prefix" >> "$GITHUB_ENV"
+
+      # GitHub-hosted runners restore the tools from the Actions cache.  The
+      # project's runner keeps them in its own ~/tools between runs instead
+      # (the cache restores paths relative to the workspace, which differs).
+      - name: Restore verification tools
+        id: tools-cache
+        if: runner.environment == 'github-hosted'
+        continue-on-error: true
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: ~/tools
+          key: cmp-tools-${{ env.COMPARATOR_REV }}-${{ env.LEAN4EXPORT_REV }}-${{ env.LANDRUN_REV }}
+
+      - name: Reuse the runner's own verification tools
+        id: tools-local
+        if: runner.environment != 'github-hosted'
+        shell: bash
+        run: |
+          stamp="$COMPARATOR_REV $LEAN4EXPORT_REV $LANDRUN_REV"
+          if [ "$(cat ~/tools/.revs 2>/dev/null)" = "$stamp" ] \
+             && [ -x ~/tools/comparator/.lake/build/bin/comparator ] \
+             && [ -x ~/tools/lean4export/.lake/build/bin/lean4export ] \
+             && [ -x ~/tools/bin/landrun ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            rm -rf ~/tools
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build comparator
+        if: steps.tools-cache.outputs.cache-hit != 'true' && steps.tools-local.outputs.present != 'true'
+        shell: bash
+        run: |
+          mkdir -p ~/tools
+          git clone https://github.com/leanprover/comparator ~/tools/comparator
+          git -C ~/tools/comparator checkout "$COMPARATOR_REV"
+          test "$(cat ~/tools/comparator/lean-toolchain)" = "$COMPARATOR_TOOLCHAIN" \
+            || { echo "comparator's toolchain is not $COMPARATOR_TOOLCHAIN"; exit 1; }
+          cd ~/tools/comparator && lake build
+
+      - name: Build lean4export (toolchain-matched)
+        if: steps.tools-cache.outputs.cache-hit != 'true' && steps.tools-local.outputs.present != 'true'
+        shell: bash
+        run: |
+          git clone https://github.com/leanprover/lean4export ~/tools/lean4export
+          git -C ~/tools/lean4export checkout "$LEAN4EXPORT_REV"
+          test "$(cat ~/tools/lean4export/lean-toolchain)" = "$(cat lean-toolchain)" \
+            || { echo "lean4export toolchain does not match project toolchain"; exit 1; }
+          cd ~/tools/lean4export && lake build
+
+      - name: Set up Go (for landrun)
+        if: steps.tools-cache.outputs.cache-hit != 'true' && steps.tools-local.outputs.present != 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Build landrun (static)
+        if: steps.tools-cache.outputs.cache-hit != 'true' && steps.tools-local.outputs.present != 'true'
+        shell: bash
+        run: |
+          git clone https://github.com/Zouuup/landrun ~/tools/landrun-src
+          git -C ~/tools/landrun-src checkout "$LANDRUN_REV"
+          mkdir -p ~/tools/bin
+          cd ~/tools/landrun-src && CGO_ENABLED=0 go build -o ~/tools/bin/landrun ./cmd/landrun
+          echo "$COMPARATOR_REV $LEAN4EXPORT_REV $LANDRUN_REV" > ~/tools/.revs
+
+      # Saved only on success, so a half-built tool tree can never be banked
+      # under the pinned key and skipped by the next run.
+      - name: Save verification tools
+        if: runner.environment == 'github-hosted' && steps.tools-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: ~/tools
+          key: cmp-tools-${{ env.COMPARATOR_REV }}-${{ env.LEAN4EXPORT_REV }}-${{ env.LANDRUN_REV }}
+
+      - name: Run every comparator pair
+        shell: bash
+        run: |
+          export COMPARATOR_NANODA="$KERNEL_PREFIX/bin/nanoda_bin"
+          export COMPARATOR_CONRON="$KERNEL_PREFIX/bin/con-ron"
+          ./scripts/run_comparators.sh
+
+      - name: Upload comparator logs
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: comparator-logs-${{ github.sha }}
+          path: .lake/comparator-logs/
+          if-no-files-found: warn

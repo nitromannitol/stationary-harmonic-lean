@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Stationary harmonic functions on lattices are constant: a Lean 4 formalization"
+type: software
+repository-code: "https://github.com/nitromannitol/stationary-harmonic-lean"
+abstract: >-
+  A machine-checked Lean 4 and Mathlib formalization of the paper "Stationary harmonic
+  functions on lattices are constant": stationary random harmonic functions on Z^d and on
+  periodic networks are almost surely constant (Theorems 1.1-1.3 and Corollary 1.4), through a
+  deterministic exponential growth estimate; for uniformly elliptic conductances they are
+  constant on Z^2 (Theorem 1.5(a)), neither bound on the conductances can be removed
+  (Theorem 1.5(b)), and they need not be constant in dimensions three and higher (Theorem 1.6).
+  Every theorem, corollary and lemma of the paper is formalized, together with the extensions
+  listed in its Formalization section. The results the paper cites are proved in the instances
+  used. The library contains no sorry and no axiom of its own, and the main results have a
+  Mathlib-only comparator challenge.
+authors:
+  - family-names: Bou-Rabee
+    given-names: Ahmed
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - harmonic functions
+  - stationary random fields
+  - random walks
+license: Apache-2.0
+references:
+  - type: article
+    title: "Stationary harmonic functions on lattices are constant"
+    authors:
+      - family-names: Bou-Rabee
+        given-names: Ahmed
+    notes: "The paper formalized by this repository (preprint)."

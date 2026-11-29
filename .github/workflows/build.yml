@@ -1,0 +1,79 @@
+name: CI
+
+permissions:
+  contents: read
+
+# Builds the library from a fresh checkout, rejects any warning or incomplete
+# proof, and runs the axiom audit.  It runs on the project's own Linux runner
+# (label sh-lean), on pushes to `main` that change code or build
+# configuration, and on manual dispatch.  There is no `pull_request` trigger,
+# so pull requests from forks never run code on that machine.  The only
+# dependency is Mathlib, whose compiled files come from its cache
+# (`lake exe cache get`), so a cold build needs no build cache of its own.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'paper/**'
+      - 'formalization.yaml'
+      - 'LICENSE'
+  workflow_dispatch:
+
+# Cancel superseded runs on the same ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and axiom audit
+    runs-on: [self-hosted, Linux, sh-lean]
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Reclaim runner disk space
+        if: runner.environment == 'github-hosted'
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+                      /usr/local/.ghcup /usr/local/share/powershell \
+                      /usr/share/swift /usr/local/share/boost || true
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
+      # Installs the toolchain named in `lean-toolchain`, materialises every
+      # package in `lake-manifest.json` and downloads the Mathlib oleans.
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          use-mathlib-cache: true
+
+      - name: Build the library and enforce zero warnings
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee production-build.log
+          echo "Warnings: $(grep -ic 'warning:' production-build.log || true)"
+          if grep -iE '(^|[[:space:]])warning:|declaration uses .sorry|sorryAx' production-build.log; then
+            echo "The library must build with zero warnings and no incomplete proofs."
+            exit 1
+          fi
+
+      # `StationaryHarmonic.Meta.AxiomsAudit` carries the `#print axioms` commands
+      # for the main theorem and each step of the proof, and is
+      # deliberately NOT imported by the library root, because such a command
+      # re-runs on every rebuild of the module that carries it.  Each theorem
+      # must depend only on the three standard axioms; `#print axioms`
+      # reports as `info:` lines, so the gate fails on any warning or error, on
+      # `sorryAx`, and on a missing, unexpected or repeated report.
+      - name: Axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean StationaryHarmonic/Meta/AxiomsAudit.lean 2>&1 | tee axioms-audit.log
+          python3 scripts/check_axioms.py axioms-audit.log
+

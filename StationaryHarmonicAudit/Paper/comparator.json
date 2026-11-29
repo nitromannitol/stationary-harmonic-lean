@@ -1,0 +1,29 @@
+{
+  "challenge_module": "StationaryHarmonicAudit.Paper.Challenge",
+  "solution_module": "StationaryHarmonicAudit.Paper.Solution",
+  "theorem_names": [
+    "StationaryHarmonicAudit.Paper.theorem_1_1",
+    "StationaryHarmonicAudit.Paper.theorem_1_2",
+    "StationaryHarmonicAudit.Paper.theorem_1_3",
+    "StationaryHarmonicAudit.Paper.corollary_1_4",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_a",
+    "StationaryHarmonicAudit.Paper.theorem_1_6",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_b_le_one",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_b_one_le",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_planar",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_planar_multigraph",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_planar_multigraph_total",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_fails_nonplanar",
+    "StationaryHarmonicAudit.Paper.symbol_criterion",
+    "StationaryHarmonicAudit.Paper.theorem_1_1_laplacian_powers",
+    "StationaryHarmonicAudit.Paper.theorem_1_2_laplacian_powers",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_deterministic",
+    "StationaryHarmonicAudit.Paper.theorem_1_5_independent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

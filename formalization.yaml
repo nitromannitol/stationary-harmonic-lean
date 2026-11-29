@@ -1,0 +1,243 @@
+version: "v0.4"
+
+project:
+  name: "Stationary harmonic functions on lattices are constant"
+  description: >-
+    A Lean 4 formalization of the paper "Stationary harmonic functions on lattices are
+    constant": stationary random harmonic functions on Z^d, d >= 1, and on periodic networks are
+    almost surely constant (Theorems 1.1 and 1.3, Corollary 1.4), through a deterministic
+    estimate (Theorems 1.2 and 1.3: a harmonic function that changes sign across a fraction p of
+    the edges of Q_{rho N}, with |u| >= 1 at both ends, exceeds e^{bpN} on a fraction kappa of
+    Q_{3N}); for uniformly elliptic conductances, stationary harmonic functions on Z^2 are
+    constant (Theorem 1.5(a), by planarity and Hoelder decay at the boundary), neither bound on
+    the conductances can be removed (Theorem 1.5(b)), and they need not be constant in dimensions
+    three and higher (Theorem 1.6). Every theorem, corollary and lemma of the paper is formalized
+    along the paper's proofs, with the cited results proved in the instances used, and so are the
+    four extensions listed in the paper's Formalization section. The development is built on
+    Mathlib alone; the main results and the extensions are checked by the comparator pair
+    StationaryHarmonicAudit/Paper/.
+  authors:
+    - "Ahmed Bou-Rabee"
+  responsible_maintainers:
+    - "Ahmed Bou-Rabee"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60G60", "31C05", "60J10", "05C81"]
+
+sources:
+  - title: "Stationary harmonic functions on lattices are constant"
+    authors:
+      - "Ahmed Bou-Rabee"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Preprint. Sections 1-4 and Appendix A are formalized in StationaryHarmonic/Lattice/,
+      Section 5 in StationaryHarmonic/Elliptic/, the extensions of its Section 1.6 in
+      StationaryHarmonic/Lattice/ and StationaryHarmonic/Homogenization/. The cited results
+      (Buhovsky-Logunov-Malinnikova-Sodin Lemma 2.1, Levin-Peres Lemma 1.16, Lyons-Peres
+      recurrence, Diestel Theorem 4.2.9, Chelkak Lemmas 2.10 and 2.11) are proved in the instances
+      used. CORRESPONDENCE.md maps the paper to the declarations.
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    The paper: Theorems 1.1-1.6, Corollary 1.4, Lemmas 2.1, 2.2, 3.1, 4.1, 4.2, 5.1, 5.2, 5.3 and
+    A.1, the displays and the steps of the proofs, with the cited results proved in the instances
+    used; and the four extensions listed in its Formalization section: Theorem 1.5(a) on planar
+    periodic graphs (with loops and multiple edges allowed), its failure on nonplanar Cayley graphs
+    of Z^2, the symbol criterion with Theorems 1.1 and 1.2 for powers of the Laplacian, and Theorem
+    1.5(a) for deterministic or independent conductances. Figures are not formalized.
+  sorry_count: 0
+  sorry_count_scope: "StationaryHarmonic library (the default target, the whole library)"
+  comparator_challenge_sorry_count: 17
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "StationaryHarmonic.Lattice.theorem_1_1"
+      file: "StationaryHarmonic/Lattice/Growth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.theorem_1_2"
+      file: "StationaryHarmonic/Lattice/Growth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.theorem_1_3"
+      file: "StationaryHarmonic/Lattice/Periodic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.corollary_1_4"
+      file: "StationaryHarmonic/Lattice/Periodic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Elliptic.theorem_1_5_a"
+      file: "StationaryHarmonic/Elliptic/Theorem15.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Elliptic.theorem_1_5_b_le_one"
+      file: "StationaryHarmonic/Elliptic/Sharp.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Elliptic.theorem_1_5_b_one_le"
+      file: "StationaryHarmonic/Elliptic/Sharp.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Elliptic.theorem_1_6"
+      file: "StationaryHarmonic/Elliptic/Higher.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.lemma_2_1"
+      file: "StationaryHarmonic/Lattice/Analyticity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.lemma_2_2"
+      file: "StationaryHarmonic/Lattice/Analyticity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.lemma_3_1"
+      file: "StationaryHarmonic/Lattice/Growth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.lemma_4_1"
+      file: "StationaryHarmonic/Lattice/Coercive.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.lemma_4_2"
+      file: "StationaryHarmonic/Lattice/ExtraDim.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Elliptic.lemma_5_1"
+      file: "StationaryHarmonic/Elliptic/Planar.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Elliptic.lemma_5_2"
+      file: "StationaryHarmonic/Elliptic/Hitting.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Elliptic.lemma_5_3"
+      file: "StationaryHarmonic/Elliptic/Higher.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.lemma_A_1"
+      file: "StationaryHarmonic/Lattice/Appendix.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.theorem_1_5_planar_multigraph"
+      file: "StationaryHarmonic/Lattice/PlanarMultigraph.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.theorem_1_5_planar_multigraph_total"
+      file: "StationaryHarmonic/Lattice/PlanarMultigraph.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.theorem_1_5_planar_embedded"
+      file: "StationaryHarmonic/Lattice/PlanarReduction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Lattice.theorem_1_5_fails_nonplanar"
+      file: "StationaryHarmonic/Lattice/Nonplanar.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Homogenization.symbol_criterion"
+      file: "StationaryHarmonic/Homogenization/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Homogenization.theorem_1_1_laplacian_powers"
+      file: "StationaryHarmonic/Homogenization/Operators.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Homogenization.theorem_1_2_laplacian_powers"
+      file: "StationaryHarmonic/Homogenization/Operators.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Homogenization.theorem_1_5_deterministic"
+      file: "StationaryHarmonic/Homogenization/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+    - declaration: "StationaryHarmonic.Homogenization.theorem_1_5_independent"
+      file: "StationaryHarmonic/Homogenization/Stationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "StationaryHarmonicAudit/Paper/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "claude-sonnet-5-5"
+        - "gpt-6.2-sol"
+      framework: >-
+        Claude Code (Claude Opus 5.5 and Claude Sonnet 5.5 agents), directed
+        by the author; GPT-6.2 Sol in Codex and Claude agents audited the
+        statements.
+      tool_setup: >-
+        Lean 4 v4.32.0 and Mathlib (commit
+        81a5d257c8e410db227a6665ed08f64fea08e997). The exact Lean statements of
+        the results of the paper were written first and compared with the paper
+        by agents that did not write them; a statement was accepted as proved
+        when its proof built with no sorry and only the three standard axioms.
+        Verification uses full builds that reject every warning, the axiom
+        check of scripts/check_axioms.py, and the Mathlib-only comparator
+        challenge with Lean's comparator and the independent kernel checkers
+        NanoDa and con-ron.
+      cost:
+        wall_time: "about eight days of Lean development"
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared Linux workstation"
+      prompting_notes: >-
+        Human-directed work. The author provided the paper, the targets and
+        the rules on admissible inputs.
+  spend_usd: "not separately tracked (subscription-based usage)"
+  notes: >-
+    All Lean code was written by the listed models under the direction of the
+    author. Every proof is checked by the Lean kernel; the library contains no
+    sorry and no axiom declaration. The comparator challenge in
+    StationaryHarmonicAudit/Paper/ contains one intentional statement-level
+    sorry per theorem, filled by the solution.
