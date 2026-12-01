@@ -3,7 +3,7 @@
 [![Build and verify](https://github.com/nitromannitol/stationary-harmonic-lean/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/stationary-harmonic-lean/actions/workflows/build.yml)
 [![Comparator](https://github.com/nitromannitol/stationary-harmonic-lean/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/stationary-harmonic-lean/actions/workflows/comparator.yml)
 
-This repository contains the paper [*Stationary harmonic functions on lattices are constant*](paper/paper.pdf) by Ahmed Bou-Rabee, and a complete formalization of it in the Lean 4 proof assistant. Lean checks every theorem, corollary and lemma of the paper.
+This repository contains the paper [*Stationary harmonic functions on lattices are constant*](https://arxiv.org/abs/2611.39828) by Ahmed Bou-Rabee, and a complete formalization of it in the Lean 4 proof assistant. Lean checks every theorem, corollary and lemma of the paper.
 
 ## What the paper proves
 
