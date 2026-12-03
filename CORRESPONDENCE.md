@@ -45,6 +45,7 @@ Names in the namespace `Lattice`, files in [`StationaryHarmonic/Lattice/`](Stati
 | Lemma 2.2 (`l.analyticity`), (2.1), (2.2) | `lemma_2_2`, `Homogenization.eq_3_2`, `eq_2_2` | `Analyticity.lean` | Step 1: `Homogenization.chebExt_harmonic`, `chebExt_eq`; Step 2: `phi_poly`, `phi_contraction`, `phi_remez`, `eq_2_2`; Step 3: `step_3_approx` |
 | Lemma 3.1 (`l.remez`) | `lemma_3_1` | `Growth.lean` | from `Homogenization.lemma_4_1`, the Remez inequality one direction at a time |
 | Lemma 4.1 (`l.scalar`) | `lemma_4_1` | `Coercive.lean` | `lemma_4_1_step_1`, `lemma_4_1_step_2`, `lemma_4_1_step_3` (with `fhat_transl`, `fhat_D`, `parseval_torus`) |
+| Lemma 4.1 on the periodic multigraph of Section 1.2 | `StationaryHarmonic.lemma_4_1_of_multigraph_action` | `StationaryHarmonic/Lemma41OfAction.lean` | The free action gives orbit coordinates and finite conductance rows. The determinant is self-adjoint on real lattice ℓ² and coercive on each finitely supported lattice function. |
 | Lemma 4.2 (`l.analyticityS`) | `lemma_4_2` | `ExtraDim.lean` | Step 1: `extra_step_1`; Step 2: `extra_step_2_harmonic`, `extra_step_2_bound`; Step 3: `lemma_4_2_of_coercive` (with `lemma_2_2_avg`) |
 | Lemma A.1 (`l.harmonic`), (A.1) | `lemma_A_1`, `eq_A_1` | `Appendix.lean` | `Homogenization.lemma_2_1`, `Homogenization.eq_2_2` |
 
