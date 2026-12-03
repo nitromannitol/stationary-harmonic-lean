@@ -41,6 +41,7 @@ Names in the namespace `Lattice`, files in [`StationaryHarmonic/Lattice/`](Stati
 | Theorem 1.2 (`t.growth`) | `theorem_1_2` | `Growth.lean` | `growth_of_approx` (Section 3, for every operator with the conclusion of Lemma 2.2), `growth_step_1` (Step 1, (3.1), (3.2)), `growth_step_2` (Step 2) |
 | Theorem 1.3 (`t.periodic`) | `theorem_1_3` | `Periodic.lean` | `growth_of_approx` with `lemma_4_2` |
 | Corollary 1.4 (`c.periodic`) | `corollary_1_4` | `Periodic.lean` | `deduction_edges`, `LSA.harmonic_const_of_irreducible` (Levin–Peres, Lemma 1.16) |
+| Theorem 1.3 and Corollary 1.4 on the periodic multigraph of Section 1.2 | `StationaryHarmonic.theorem_1_3_of_multigraph_action`, `StationaryHarmonic.corollary_1_4_of_multigraph_action` | `StationaryHarmonic/PeriodicMultigraph.lean` | Coordinate transport gives the growth bound on the orbit of any vertex and almost-sure constancy of the stationary field on all vertices. |
 | Lemma 2.1 (`l.remezBLMS`) | `lemma_2_1` | `Analyticity.lean` | `LSA.remez` (Buhovsky–Logunov–Malinnikova–Sodin, Lemma 2.1) |
 | Lemma 2.2 (`l.analyticity`), (2.1), (2.2) | `lemma_2_2`, `Homogenization.eq_3_2`, `eq_2_2` | `Analyticity.lean` | Step 1: `Homogenization.chebExt_harmonic`, `chebExt_eq`; Step 2: `phi_poly`, `phi_contraction`, `phi_remez`, `eq_2_2`; Step 3: `step_3_approx` |
 | Lemma 3.1 (`l.remez`) | `lemma_3_1` | `Growth.lean` | from `Homogenization.lemma_4_1`, the Remez inequality one direction at a time |

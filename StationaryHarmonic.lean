@@ -8,3 +8,4 @@ import StationaryHarmonic.Lattice
 import StationaryHarmonic.Planarity
 import StationaryHarmonic.Elliptic
 import StationaryHarmonic.Lemma41OfAction
+import StationaryHarmonic.PeriodicMultigraph

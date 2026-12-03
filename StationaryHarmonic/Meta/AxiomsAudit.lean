@@ -462,3 +462,7 @@ python3 scripts/check_axioms.py axioms.log
 #print axioms StationaryHarmonic.networkOfMultigraphAction
 #print axioms StationaryHarmonic.networkOfMultigraphAction_connected
 #print axioms StationaryHarmonic.lemma_4_1_of_multigraph_action
+
+-- Theorem 1.3 and Corollary 1.4 for periodic multigraph actions
+#print axioms StationaryHarmonic.theorem_1_3_of_multigraph_action
+#print axioms StationaryHarmonic.corollary_1_4_of_multigraph_action

@@ -416,6 +416,8 @@ expected |= {
     'StationaryHarmonic.networkOfMultigraphAction',
     'StationaryHarmonic.networkOfMultigraphAction_connected',
     'StationaryHarmonic.lemma_4_1_of_multigraph_action',
+    'StationaryHarmonic.theorem_1_3_of_multigraph_action',
+    'StationaryHarmonic.corollary_1_4_of_multigraph_action',
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 
